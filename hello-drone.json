@@ -1,9 +1,9 @@
 {
   "name": "Hello drone",
   "port": 8090,
-  "summary": "Shows the flight mode on a web page.",
+  "summary": "Shows the flight mode, battery and altitude on a web page.",
   "category": "Example",
-  "does": ["Reads the flight mode from the drone", "Says if the drone is armed"],
+  "does": ["Reads the flight mode, battery and altitude", "Says if the drone is armed"],
   "worksWith": ["Any flight controller"],
   "without": "The page is gone, and nothing else changes.",
   "guide": { "title": "Read the source", "url": "https://github.com/aircast-one/aircast-extension-example" },
