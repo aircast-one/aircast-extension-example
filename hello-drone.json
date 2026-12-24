@@ -1,0 +1,11 @@
+{
+  "name": "Hello drone",
+  "port": 8090,
+  "summary": "Shows the flight mode on a web page.",
+  "category": "Example",
+  "does": ["Reads the flight mode from the drone", "Says if the drone is armed"],
+  "worksWith": ["Any flight controller"],
+  "without": "The page is gone, and nothing else changes.",
+  "guide": { "title": "Read the source", "url": "https://github.com/aircast-one/aircast-extension-example" },
+  "icon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 12h-4l-3 9L9 3l-3 9H2'/></svg>"
+}
