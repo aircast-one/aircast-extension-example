@@ -19,7 +19,7 @@ PAGE = """<!doctype html>
   h1 {{ font-size: 3rem; margin: 0 }}
 </style>
 <h1>{title}</h1>
-<p>{detail}</p>
+{details}
 </html>
 """
 
@@ -31,16 +31,23 @@ def read_vehicle():
 
 def describe(vehicle):
     if not vehicle.get("live"):
-        return "No flight controller", "Connect one and this page updates by itself."
-    return "Armed" if vehicle.get("armed") else "Disarmed", f"Flight mode: {vehicle.get('mode', 'unknown')}"
+        return "No flight controller", ["Connect one and this page updates by itself."]
+    readings = [
+        ("Flight mode", "mode", str),
+        ("Battery", "batteryPct", lambda percent: f"{percent}%"),
+        ("Altitude", "altM", lambda metres: f"{round(metres)} m"),
+    ]
+    return "Armed" if vehicle.get("armed") else "Disarmed", [
+        f"{label}: {show(vehicle[key])}" for label, key, show in readings if key in vehicle
+    ]
 
 
 def render():
     try:
-        title, detail = describe(read_vehicle())
+        title, details = describe(read_vehicle())
     except (OSError, ValueError) as error:
-        title, detail = "Aircast does not answer", str(error)
-    return PAGE.format(title=html.escape(title), detail=html.escape(detail))
+        title, details = "Aircast does not answer", [str(error)]
+    return PAGE.format(title=html.escape(title), details="\n".join(f"<p>{html.escape(line)}</p>" for line in details))
 
 
 class Handler(BaseHTTPRequestHandler):

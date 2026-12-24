@@ -1,6 +1,6 @@
 # Aircast extension example
 
-A small, complete extension for an [Aircast](https://aircast.one) drone. It reads the flight mode from the drone and shows it on its own web page. Copy it to start your own.
+A small, complete extension for an [Aircast](https://aircast.one) drone. It reads the flight mode, battery and altitude from the drone and shows them on its own web page. Copy it to start your own.
 
 > Needs drone software newer than v1.0.0. That version is not released yet.
 
@@ -47,8 +47,16 @@ Then open http://localhost:8090. Run the tests with `python3 -m unittest`.
 `hello_drone.py` calls one address: `http://127.0.0.1/api/v1/vehicle`.
 
 ```json
-{"live": true, "armed": false, "mode": "Stabilize"}
+{
+  "live": true, "armed": true, "mode": "Guided",
+  "batteryPct": 94, "voltageV": 16.8,
+  "lat": -35.3627384, "lon": 149.1652373, "altM": 18.489, "groundMS": 10.06
+}
 ```
+
+- `altM` is metres above home, and `groundMS` is ground speed in metres per second.
+- A number the drone does not know is left out, so check that it is there before you use it.
+- `live` is false when the flight controller has gone silent. The numbers are left out then too.
 
 Every address the drone offers is listed at `http://<your drone>/api/v1/openapi.json`. Cameras, network, telemetry and settings are there too.
 

@@ -29,10 +29,23 @@ class HelloDrone(unittest.TestCase):
         hello_drone.API = f"http://127.0.0.1:{server.server_port}"
         return hello_drone.render()
 
-    def test_shows_the_flight_mode(self):
+    def test_shows_the_flight_mode_battery_and_altitude(self):
+        page = self.page(json.dumps({"live": True, "armed": True, "mode": "Guided", "batteryPct": 94, "altM": 18.489}).encode())
+        self.assertIn("<h1>Armed</h1>", page)
+        self.assertIn("Flight mode: Guided", page)
+        self.assertIn("Battery: 94%", page)
+        self.assertIn("Altitude: 18 m", page)
+
+    def test_leaves_out_what_the_drone_does_not_report(self):
         page = self.page(json.dumps({"live": True, "armed": False, "mode": "Stabilize"}).encode())
-        self.assertIn("<h1>Disarmed</h1>", page)
         self.assertIn("Flight mode: Stabilize", page)
+        self.assertNotIn("Battery", page)
+        self.assertNotIn("Altitude", page)
+
+    def test_an_empty_battery_on_the_ground_is_still_shown(self):
+        page = self.page(json.dumps({"live": True, "armed": False, "mode": "Land", "batteryPct": 0, "altM": -0.035}).encode())
+        self.assertIn("Battery: 0%", page)
+        self.assertIn("Altitude: 0 m", page)
 
     def test_says_when_there_is_no_flight_controller(self):
         self.assertIn("No flight controller", self.page(b'{"live": false, "armed": false}'))
