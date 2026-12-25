@@ -42,6 +42,27 @@ AIRCASTD_API=http://aircast.local python3 hello_drone.py
 
 Then open http://localhost:8090. Run the tests with `python3 -m unittest`.
 
+## Make it look like the rest of the drone
+
+The drone has a stylesheet for extensions at `/assets/styles/aircast.css`. `hello_drone.py` reads it from the drone and serves it as `/aircast.css`, so it works offline and follows light and dark mode. On drone software without it, the page still works, but unstyled.
+
+Plain `button`, `input`, `select`, `label` and `table` are styled already. Put the page in `<main>`, and use these for the rest:
+
+| Write | You get |
+| --- | --- |
+| `<section class="card">` | A panel |
+| `<button class="primary">` | The main button of the page |
+| `<a class="button">` | A link that looks like a button |
+| `<div class="buttons">` | Buttons side by side |
+| `<div class="row">` | A label on the left and its control on the right |
+| `<input type="checkbox" role="switch">` | An on/off switch |
+| `<input aria-invalid="true">` | A field with a mistake in it |
+| `<p class="status" data-tone="good">` | One line that says how things are. Tones: `good`, `warning`, `bad` |
+| `<dl class="numbers">` | Live numbers, each a `<div>` with a `<dt>` and a `<dd>` |
+| `<div class="screen">` | A 16:9 frame for an `img`, `video` or `canvas` |
+
+For your own CSS, use its colours, such as `var(--primary)`, `var(--card)` and `var(--border)`. Your rules always win over the stylesheet.
+
 ## Read more from the drone
 
 `hello_drone.py` calls one address: `http://127.0.0.1/api/v1/vehicle`.
