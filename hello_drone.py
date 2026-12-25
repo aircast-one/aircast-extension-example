@@ -1,11 +1,12 @@
 import html
 import json
 import os
+import pathlib
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 API = os.environ.get("AIRCASTD_API", "http://127.0.0.1:80")
-PORT = 8090
+PORT = json.loads(pathlib.Path(__file__).with_name("extension.json").read_text())["port"]
 
 PAGE = """<!doctype html>
 <html lang="en">

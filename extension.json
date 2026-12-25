@@ -1,0 +1,14 @@
+{
+  "id": "hello-drone",
+  "version": "0.2.0",
+  "name": "Hello drone",
+  "author": "Aircast",
+  "summary": "Shows the flight mode, battery and altitude on a web page.",
+  "run": ["python3", "hello_drone.py"],
+  "port": 8090,
+  "category": "Example",
+  "does": ["Reads the flight mode, battery and altitude", "Says if the drone is armed"],
+  "worksWith": ["Any flight controller"],
+  "without": "The page is gone, and nothing else changes.",
+  "guide": { "title": "Read the source", "url": "https://github.com/aircast-one/aircast-extension-example" }
+}
