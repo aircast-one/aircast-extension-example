@@ -14,5 +14,3 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 -m unittest -v
-      - run: ./build.sh
-      - run: dpkg-deb --info dist/*.deb && dpkg-deb --contents dist/*.deb

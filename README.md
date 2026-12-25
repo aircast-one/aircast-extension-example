@@ -6,31 +6,24 @@ A small, complete extension for an [Aircast](https://aircast.one) drone. It read
 
 ## What an extension is
 
-A normal Linux service, plus one file that describes it. Any language works, and there is no SDK to install.
+A program and an `extension.json` that describes it. Any language works, and there is no SDK to install.
 
 | File | What it is |
 | --- | --- |
+| `extension.json` | The name, how to start the program, and the port of its web page |
 | `hello_drone.py` | The program. Python, with no packages to install |
-| `hello-drone.service` | Tells Linux to start it, and to restart it if it crashes |
-| `hello-drone.json` | The manifest: name, icon, description, and the port of its web page |
-| `build.sh` | Puts the three into one Debian package |
+| `icon.svg` | The icon, in one colour. Optional |
+| `deploy.py` | Sends the folder to a drone, for while you are working on it |
 
-The manifest and the service must have the same name: `hello-drone.json` describes `hello-drone.service`.
+## Install it
 
-## Try it
+Open the drone in a browser, choose **Extensions**, and paste this link:
 
-On the drone, over SSH:
-
-```bash
-git clone https://github.com/aircast-one/aircast-extension-example
-cd aircast-extension-example
-./build.sh
-sudo apt install ./dist/hello-drone_0.1.0_all.deb
+```
+https://github.com/aircast-one/aircast-extension-example
 ```
 
-Open the drone in a browser and choose **Extensions**. Hello drone is in the list, and **Open** shows its page.
-
-To remove it, press **Uninstall** there, or run `sudo apt purge hello-drone`.
+The drone shows what the extension can do and asks before it installs. Then **Open** shows its page, and **Uninstall** removes it.
 
 ## Try it without a drone
 
@@ -81,21 +74,44 @@ For your own CSS, use its colours, such as `var(--primary)`, `var(--card)` and `
 
 Every address the drone offers is listed at `http://<your drone>/api/v1/openapi.json`. Cameras, network, telemetry and settings are there too.
 
-## Make it yours
+## Make your own
 
-1. Rename `hello-drone` everywhere: the three files, the paths in the service file, and `id` in `build.sh`. Use lowercase letters, digits and dashes.
-2. Pick a free port, and change it in the program and in the manifest.
-3. Fill in the manifest. Only the service is required, so you can leave out any line. The icon is an SVG in one colour.
-4. Put your name in the `Maintainer` line of `build.sh`.
-5. For a new version, run `./build.sh 0.2.0` and install the new package over the old one.
+1. Copy this repository to a new folder.
+2. In `extension.json`, change `id`, `name`, `author` and `summary`, and pick another `port`. The `id` is lowercase letters, digits and dashes.
+3. Write your program and put the command that starts it in `run`.
+4. Try it on a drone. No SSH is needed:
+
+   ```bash
+   python3 deploy.py aircast.local
+   ```
+
+   It installs without asking, and says if the program runs or what it printed when it crashed. Run it again after each change.
+
+## What it may use
+
+An extension runs as its own user, never root, and gets only what `extension.json` asks for:
+
+| Ask for | To |
+| --- | --- |
+| `"port": 8090` | Show a web page, and use the local network and the drone's API |
+| `"permissions": ["camera"]` | Use the cameras |
+| `"permissions": ["serial"]` | Use the serial ports |
+| `"permissions": ["pins"]` | Use GPIO, I2C and SPI |
+| `"permissions": ["drone"]` | Use the drone's API without a web page |
+| `"permissions": ["network"]` | Use the internet |
+| `"packages": ["python3-numpy"]` | Install Debian packages with it. The drone has to be online |
 
 ## Good to know
 
-- `DynamicUser=yes` runs the program as a user with no special rights. Keep it unless your hardware needs more.
-- Aircast does not limit what an extension can do, so install only the ones you trust.
-- If it keeps crashing, the Extensions page shows the last line it printed. For the rest, run `journalctl -u hello-drone`.
-- A factory reset removes it.
+- Programs that are built, such as Go or Rust, have to be built for 64-bit ARM Linux.
+- Settings go in the folder named by `STATE_DIRECTORY`. They stay when you update, and go when you uninstall. Every other folder is read-only.
+- For everything your program printed, run `journalctl -u ext-hello-drone` on the drone.
+- An extension that can reach the drone's API can also control the drone, so install only the ones you trust.
 
 ## Share it
 
-Send people the package file, and they install it with `apt`. The store on the drone has only packages published by Aircast.
+Put it in a GitHub repository, with `extension.json` at the top, and give people the link.
+
+- If it has to be built first, attach a zip with the built program to a release. The link then installs the newest release.
+- A private repository works too. The drone asks for an access token.
+- To update, raise `version` and paste the link again.
