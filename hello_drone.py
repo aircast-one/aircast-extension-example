@@ -13,13 +13,13 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="2">
 <title>Hello drone</title>
-<style>
-  :root {{ color-scheme: light dark; font-family: system-ui, sans-serif }}
-  body {{ max-width: 40rem; margin: 15vh auto; padding: 0 1.5rem; font-size: 1.5rem }}
-  h1 {{ font-size: 3rem; margin: 0 }}
-</style>
+<link rel="stylesheet" href="/aircast.css">
+<main>
 <h1>{title}</h1>
+<section class="card">
 {details}
+</section>
+</main>
 </html>
 """
 
@@ -27,6 +27,14 @@ PAGE = """<!doctype html>
 def read_vehicle():
     with urllib.request.urlopen(f"{API}/api/v1/vehicle", timeout=3) as response:
         return json.load(response)
+
+
+def read_stylesheet():
+    try:
+        with urllib.request.urlopen(f"{API}/assets/styles/aircast.css", timeout=3) as response:
+            return response.read()
+    except OSError:
+        return b""
 
 
 def describe(vehicle):
@@ -52,9 +60,14 @@ def render():
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = render().encode()
+        if self.path == "/aircast.css":
+            self.reply("text/css", read_stylesheet())
+        else:
+            self.reply("text/html; charset=utf-8", render().encode())
+
+    def reply(self, content_type, body):
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
