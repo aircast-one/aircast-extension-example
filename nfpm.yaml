@@ -1,0 +1,34 @@
+name: aircast-hello-drone
+arch: all
+platform: linux
+version: ${VERSION}
+version_schema: semver
+section: default
+priority: optional
+maintainer: Aircast <noreply@aircast.one>
+description: "Shows the flight mode, battery and altitude on a web page."
+vendor: aircast
+homepage: https://aircast.one
+license: MIT
+depends:
+  - aircastd
+  - python3
+deb:
+  fields:
+    Aircast-Manifest: '{"name":"Hello drone","summary":"Shows the flight mode, battery and altitude on a web page.","category":"Example","port":8090,"does":["Reads the flight mode, battery and altitude","Says if the drone is armed"],"worksWith":["Any flight controller"],"without":"The page is gone, and nothing else changes.","install":"Press Install on the drone.","guide":{"title":"Read the source","url":"https://github.com/aircast-one/aircast-extension-example"},"icon":"<svg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 24 24'' fill=''none'' stroke=''currentColor'' stroke-width=''2'' stroke-linecap=''round'' stroke-linejoin=''round''><path d=''M22 12h-4l-3 9L9 3l-3 9H2''/></svg>"}'
+scripts:
+  postinstall: ./debian/postinstall.sh
+  preremove: ./debian/preremove.sh
+  postremove: ./debian/postremove.sh
+contents:
+  - src: ./debian/aircast-hello-drone.json
+    dst: /etc/aircast/extensions/aircast-hello-drone.json
+    type: config
+  - src: ./debian/aircast-hello-drone.service
+    dst: /usr/lib/systemd/system/aircast-hello-drone.service
+  - src: ./hello_drone.py
+    dst: /usr/lib/aircast-hello-drone/hello_drone.py
+  - src: ./extension.json
+    dst: /usr/lib/aircast-hello-drone/extension.json
+  - src: ./LICENSE
+    dst: /usr/lib/aircast-hello-drone/LICENSE
