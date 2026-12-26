@@ -1,0 +1,44 @@
+[Unit]
+Description=Aircast extension: hello-drone
+After=network-online.target aircastd.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 hello_drone.py
+WorkingDirectory=/usr/lib/aircast-hello-drone
+Restart=always
+RestartSec=5
+DynamicUser=yes
+StateDirectory=aircast-hello-drone
+RuntimeDirectory=aircast-hello-drone
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+PrivateDevices=yes
+PrivateTmp=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+Nice=10
+CPUWeight=20
+MemoryMax=50%
+TasksMax=512
+OOMScoreAdjust=500
+IPAddressDeny=any
+IPAddressAllow=localhost link-local 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 fc00::/7
+
+[Install]
+WantedBy=multi-user.target

@@ -101,6 +101,10 @@ An extension runs as its own user, never root, and gets only what `extension.jso
 | `"permissions": ["network"]` | Use the internet |
 | `"packages": ["python3-numpy"]` | Install Debian packages with it. The drone has to be online |
 
+## Aircast's own package
+
+`nfpm.yaml` and `debian/` build this example as Aircast's own Debian package, `aircast-hello-drone`. You don't need them in your copy, so delete them. Both use port 8090, so uninstall one before you install the other.
+
 ## Good to know
 
 - Programs that are built, such as Go or Rust, have to be built for 64-bit ARM Linux.
