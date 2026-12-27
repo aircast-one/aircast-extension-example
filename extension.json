@@ -1,5 +1,5 @@
 {
-  "id": "hello-drone",
+  "id": "@jane/hello-drone",
   "version": "0.2.0",
   "name": "Hello drone",
   "author": "Aircast",

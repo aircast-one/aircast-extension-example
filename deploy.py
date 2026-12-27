@@ -66,7 +66,7 @@ def deploy(drone, folder=FOLDER, pause=2):
     found = settle(drone, upload["extension"], pause)
     if found["state"] != "running":
         sys.exit(f"It is installed but {found['state']}. {found.get('error', '')}".strip())
-    print(f"{upload['name']} is running: http://{drone}/settings/extensions")
+    print(f"{upload['name']} is running: http://{drone}/extensions/{upload['extension']}/settings")
 
 
 if __name__ == "__main__":
