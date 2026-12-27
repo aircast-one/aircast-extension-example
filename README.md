@@ -77,7 +77,7 @@ Every address the drone offers is listed at `http://<your drone>/api/v1/openapi.
 ## Make your own
 
 1. Copy this repository to a new folder.
-2. In `extension.json`, change `id`, `name`, `author` and `summary`, and pick another `port`. The `id` is lowercase letters, digits and dashes.
+2. In `extension.json`, change `id`, `name`, `author` and `summary`, and pick another `port`. The `id` is your Aircast username or your organization's, then a name: `@jane/hello-drone`. Both are lowercase letters, digits and dashes.
 3. Write your program and put the command that starts it in `run`.
 4. Try it on a drone. No SSH is needed:
 
@@ -109,7 +109,7 @@ An extension runs as its own user, never root, and gets only what `extension.jso
 
 - Programs that are built, such as Go or Rust, have to be built for 64-bit ARM Linux.
 - Settings go in the folder named by `STATE_DIRECTORY`. They stay when you update, and go when you uninstall. Every other folder is read-only.
-- For everything your program printed, run `journalctl -u ext-hello-drone` on the drone.
+- For everything your program printed, run `journalctl -u ext-jane.hello-drone` on the drone. The service is named after the `id`, with a dot between its two parts.
 - An extension that can reach the drone's API can also control the drone, so install only the ones you trust.
 
 ## Share it

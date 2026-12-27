@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import deploy
 
-UPLOAD = {"id": "u1", "extension": "ext-hello-drone", "name": "Hello drone", "version": "0.2.0", "permissions": ["Use the cameras"]}
+UPLOAD = {"id": "u1", "extension": "@jane/hello-drone", "name": "Hello drone", "version": "0.2.0", "permissions": ["Use the cameras"]}
 
 
 def drone(states, upload=(201, UPLOAD)):
@@ -37,7 +37,7 @@ def drone(states, upload=(201, UPLOAD)):
 
 
 def listed(state, **more):
-    return {"extensions": [{"id": "ext-hello-drone", "state": state, **more}]}
+    return {"extensions": [{"id": "@jane/hello-drone", "state": state, **more}]}
 
 
 class Deploy(unittest.TestCase):
@@ -60,6 +60,7 @@ class Deploy(unittest.TestCase):
         said = self.deploy([listed("installing"), listed("starting"), listed("running"), listed("running")])
         self.assertIn("Use the cameras", said)
         self.assertIn("Hello drone is running", said)
+        self.assertIn("/extensions/@jane/hello-drone/settings", said)
 
     def test_says_what_a_program_that_starts_and_then_crashes_printed(self):
         with self.assertRaisesRegex(SystemExit, "crashing. NameError: boom"):
