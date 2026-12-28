@@ -1,6 +1,10 @@
 # Aircast extension example
 
-A small, complete extension for an [Aircast](https://aircast.one) drone. It reads the flight mode, battery and altitude from the drone and shows them on its own web page. Copy it to start your own.
+A small, complete extension for an [Aircast](https://aircast.one/?utm_source=github&utm_medium=readme&utm_campaign=aircast-extension-example) drone. It reads the flight mode, battery and altitude from the drone and shows them on its own web page. Copy it to start your own.
+
+![The extension's page: armed, flight mode Guided, battery 79%, altitude 10 m](docs/page.png)
+
+No Aircast drone yet? The software is free: flash one SD card for the Raspberry Pi on your drone. **[Get the free setup guide →](https://aircast.one/docs/start/what-you-need?utm_source=github&utm_medium=readme&utm_campaign=aircast-extension-example)**
 
 > Needs drone software newer than v1.0.0. That version is not released yet.
 
